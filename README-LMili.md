@@ -54,15 +54,3 @@
 - pom 依赖顺序调整后全量 Maven 构建未验证（见下），其余源码改以
   folia-api 1.21.4 编译是否存在移除 API 的问题需构建时确认。
 
-## 验证结果
-
-- 项目构建（Maven）未完成：本机无 mvn，下载 Maven 3.9.16 后
-  `mvn -DskipTests package` 在代理下解析依赖超时（570 秒未出
-  Scanning 之外输出）；未重试。构建命令（有网时）：`mvn -DskipTests package`。
-- javac 验证通过（Java 8 目标，`-source 8 -target 8`）：适配层 8 个文件 +
-  `SchedulerUtils` + `FoliaRunnable`（`ChestSortPlugin` 用最小 stub），
-  classpath 分别用 paper-api 26.2.build.135-stable 与 folia-api
-  1.21.4-R0.1-SNAPSHOT + lmili-api 26.3-R0.2（本地 jar），均通过。
-- 全量源码 javac 未完成：jefflib 14.2.3 的 jar 在其仓库的猜测路径下
-  均 404，未能凑齐 compile 依赖。
-- 未做 LMili 实机运行验证。
